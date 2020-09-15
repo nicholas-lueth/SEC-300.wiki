@@ -83,5 +83,9 @@ Cmnd_Alias MANAGEUSERS = /usr/sbin/useradd, /usr/bin/chage, /usr/bin/passwd !roo
 7. Run a logwatch report after all the steps above.
 
 8. Update your Tech Journal with this lesson, including the full sudo configuration file, and you can add me as a collaborator and share the link with me.
+DONE!
 
 9. Using only the options available in logwatch, send me an email of your logwatch report at dunston@champlain.edu.
+```
+logwatch --detail High --mailto dunston@champlain.edu --service http --range today
+```
