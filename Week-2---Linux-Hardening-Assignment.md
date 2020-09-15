@@ -32,21 +32,23 @@ useradd -m -d /home/linda linda
 5. Update sudo to create a Cmnd_Alias and a User_Alias
 ```
 vi /etc/sudoers
+```
 
+Create a User_Alias named MAILADMIN, WEBADMIN, POWERUSER
+```
 # User alias specification
 User_Alias MAILADMIN  
 User_Alias WEBADMIN
-User_Alias POWERUSER    
+User_Alias POWERUSER
+```
+
+Create a Cmnd_Alias named MANAGEMAIL, MANAGEWEB, WEBSOCKETS
+```
 # Cmnd alias specification
 Cmnd_Alias MANAGEMAIL
 Cmnd_Alias MANAGEWEB
 Cmnd_Alias WEBSOCKETS
-
 ```
-
-Create a User_Alias named MAILADMIN, WEBADMIN, POWERUSER
-
-Create a Cmnd_Alias named MANAGEMAIL, MANAGEWEB, WEBSOCKETS
 
 Let joe and linda  restart the mail server.
 
