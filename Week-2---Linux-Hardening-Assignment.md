@@ -32,11 +32,11 @@ useradd -m -d /home/linda linda
 5. Update sudo to create a Cmnd_Alias and a User_Alias
 ```
 vi /etc/sudoers
-\#User alias specification
+&#35; User alias specification
 User_Alias MAILADMIN  
 User_Alias WEBADMIN
 User_Alias POWERUSER    
-\#Cmnd alias specification
+&#35; Cmnd alias specification
 Cmnd_Alias MANAGEMAIL
 Cmnd_Alias MANAGEWEB
 Cmnd_Alias WEBSOCKETS
