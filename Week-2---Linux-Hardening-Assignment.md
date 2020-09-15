@@ -37,28 +37,46 @@ vi /etc/sudoers
 Create a User_Alias named MAILADMIN, WEBADMIN, POWERUSER
 ```
 # User alias specification
-User_Alias MAILADMIN  
-User_Alias WEBADMIN
-User_Alias POWERUSER
+User_Alias MAILADMIN = joe, linda
+User_Alias WEBADMIN = joe
+User_Alias POWERUSER = tracy
 ```
 
 Create a Cmnd_Alias named MANAGEMAIL, MANAGEWEB, WEBSOCKETS
 ```
 # Cmnd alias specification
-Cmnd_Alias MANAGEMAIL
-Cmnd_Alias MANAGEWEB
+Cmnd_Alias MANAGEMAIL = /etc/init.d/postfix restart
+Cmnd_Alias MANAGEWEB = /etc/init.d/httpd start, /etc/init.d/httpd stop, /etc/init.d/httpd restart
 Cmnd_Alias WEBSOCKETS
 ```
 
-Let joe and linda  restart the mail server.
+Let joe and linda restart the mail server.
+```
+MAILADMIN ALL= MANAGEMAIL
+```
 
 Let linda restart, stop, and start the mail server (You'll need to create new User and Cmnd Aliases).
+```
+User_Alias MAILCONTROLLER = linda
+Cmnd_Alias CONTROLMAIL = /etc/init.d/postfix start, /etc/init.d/postfix stop
+MAILCONTROLLER ALL= CONTROLMAIL
+```
 
 Let joe be able to stop, start, and restart the web server.
+```
+WEBADMIN ALL= MANAGEWEB
+```
 
 Let tracy be able to change passwords but not for root.
+```
+Cmnd_Alias MANAGEUSERS = /usr/bin/passwd !root
+POWERUSER ALL= MANAGEUSERS
+```
 
 Let tracy be able to create new user accounts and modify their password policies with chage.
+```
+Cmnd_Alias MANAGEUSERS = /usr/sbin/useradd, /usr/bin/chage, /usr/bin/passwd !root
+```
 
 6. Be sure you test all ACLs and also test for what the user cannot do.
 
